@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Educación Básica Técnica - Talleres</title>
+<link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Open+Sans&display=swap" rel="stylesheet">
+<style>
+body {
+  font-family: 'Open Sans', sans-serif;
+  background: #f5f5f5;
+  color: #222;
+  margin: 0;
+  padding-top: 70px; /* espacio para navbar fijo */
+  transition: background 0.8s, color 0.8s;
+}
+body.modo-oscuro {
+  background-color: #121212;
+  color: #ddd;
+}
+
+/* Navbar */
+.navbar-brand {
+  font-weight: bold;
+  font-size: 1.7rem;
+  color: #ffc107 !important;
+}
+
+.nav-link {
+  font-weight: 600;
+  font-size: 1rem;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #ffc107 !important;
+}
+#modo-toggle {
+  font-weight: 700; border-radius: 25px; padding: 6px 14px;
+  font-size: 0.9rem; cursor: pointer; background: #ffc107;
+  color: #000; border: none;
+}
+#modo-toggle:hover { background:#e6b800; }
+
+/* Hero */
+.hero { text-align:center; padding:6rem 1rem 3rem; }
+.hero h1 { font-size:2.8rem; color:#003366; margin-bottom:1rem; }
+.hero p { font-size:1.2rem; color:#444; }
+
+/* Progress Bar */
+.resumen-general { max-width:900px; margin:auto; text-align:center; }
+.progress-container {
+  background:#ddd; border-radius:25px; overflow:hidden; margin-top:1rem; height:30px;
+}
+.progress-bar {
+  background: linear-gradient(90deg,#3a7bd5,#3a6073);
+  height:100%; text-align:center; line-height:30px; font-weight:bold;
+  box-shadow: inset 0 0 5px rgba(0,0,0,0.2);
+  transition: width 1s;
+}
+
+/* Talleres */
+.talleres {
+  max-width:1200px; margin:3rem auto;
+  display:flex; flex-wrap:wrap; justify-content:center; gap:2rem;
+}
+.flip-card { background:transparent; width:300px; height:420px; perspective:1000px; }
+.flip-card-inner {
+  position:relative; width:100%; height:100%; transition:transform 0.8s;
+  transform-style:preserve-3d; border-radius:15px; box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+.flip-card-front, .flip-card-back {
+  position:absolute; width:100%; height:100%; backface-visibility:hidden;
+  border-radius:15px; overflow:hidden; display:flex; flex-direction:column;
+  justify-content:center; align-items:center; padding:1.5rem; box-sizing:border-box;
+  color:#fff;
+}
+body.modo-oscuro .flip-card-front,
+body.modo-oscuro .flip-card-back { color: #fff; }
+.flip-card-front { background: linear-gradient(135deg,#3a7bd5,#3a6073); font-size:1.1rem; text-align:center; }
+.flip-card-back {
+  background: linear-gradient(135deg,#2c3e50,#34495e);
+  transform: rotateY(180deg); text-align:left; font-size:0.95rem;
+}
+.flip-card h3 { margin-bottom:0.5rem; font-size:1.5rem; }
+.flip-card h4 { margin-top:0.5rem; margin-bottom:0.3rem; }
+
+/* Scroll appear */
+.fade-slide { opacity:0; transform:translateY(30px); transition: all 0.8s ease-out; }
+.fade-slide.show { opacity:1; transform:translateY(0); }
+
+/* Footer */
+.footer1 {
+  background-color:#222; color:#eee; padding:30px 0; text-align:center;
+}
+.footer1 img { width:100px; margin-bottom:10px; filter:drop-shadow(0 0 2px #f3d250); }
+.footer1 p { margin:3px 0; font-weight:400; font-size:0.9rem; }
+.footer1 .frase-transformar { font-style:italic; font-weight:700; color:#f3d250; margin-bottom:5px; font-size:1.1rem; }
+.footer1 .pie3 { border-top:1px solid #444; margin-top:30px; padding-top:15px; }
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+  <a class="navbar-brand" href="index.html">IPFM</a>
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#menu">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <div class="collapse navbar-collapse" id="menu">
+    <ul class="navbar-nav ml-auto align-items-lg-center">
+      <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+      <li class="nav-item"><a class="nav-link" href="Historia.html">Quiénes somos</a></li>
+      <li class="nav-item"><a class="nav-link" href="ofertas.html">Ofertas Académicas</a></li>
+      <li class="nav-item"><a class="nav-link" href="Competencias.html">Competencias</a></li>
+      <li class="nav-item"><a class="nav-link" href="Eventos.html">Eventos</a></li>
+      <li class="nav-item"><a class="nav-link" href="Contacto.html">Contacto</a></li>
+      <li class="nav-item"><a class="nav-link" href="Prematricula.html">Prematricula</a></li>
+      <li class="nav-item ml-lg-3 mt-2 mt-lg-0">
+        <button id="modo-toggle">🌙 Modo Oscuro</button>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<section class="hero">
+  <img src="images/MONOGRAMA.gif" alt="Logo IPFM" class="mb-3" style="height:100px;">
+  <h1>Educación Básica Técnica - Talleres</h1>
+  <p>15 horas semanales de talleres prácticos: Madera, Electricidad, Agropecuaria, Hogar y Soldadura.</p>
+</section>
+
+<section class="resumen-general mt-5 mb-5">
+  <h2>Resumen General</h2>
+  <div class="progress-container">
+    <div class="progress-bar" id="progress-hours" style="width:0%">0 / 15 horas</div>
+  </div>
+</section>
+
+<section class="talleres">
+  <!-- Tarjetas -->
+  <div class="flip-card fade-slide">
+    <div class="flip-card-inner">
+      <div class="flip-card-front"><h3>Madera</h3><p>Carpintería y tallado creativo.</p></div>
+      <div class="flip-card-back">
+        <h4>Resumen</h4>
+        <p>Aprende técnicas básicas y avanzadas de carpintería con herramientas seguras.</p>
+        <h4>Temas</h4>
+        <ul>
+          <li>Tipos de madera y propiedades</li>
+          <li>Herramientas manuales y eléctricas</li>
+          <li>Diseño y construcción de muebles</li>
+          <li>Acabados y protección de la madera</li>
+          <li>Planificación y trabajo en equipo</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="flip-card fade-slide">
+    <div class="flip-card-inner">
+      <div class="flip-card-front"><h3>Electricidad</h3><p>Circuitos y energía segura.</p></div>
+      <div class="flip-card-back">
+        <h4>Resumen</h4>
+        <p>Fundamentos de electricidad residencial e industrial.</p>
+        <h4>Temas</h4>
+        <ul>
+          <li>Conceptos eléctricos y normativas</li>
+          <li>Montaje y reparación de circuitos</li>
+          <li>Seguridad eléctrica</li>
+          <li>Instrumentos de medición</li>
+          <li>Proyectos prácticos</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="flip-card fade-slide">
+    <div class="flip-card-inner">
+      <div class="flip-card-front"><h3>Agropecuaria</h3><p>Técnicas agrícolas y ganaderas.</p></div>
+      <div class="flip-card-back">
+        <h4>Resumen</h4>
+        <p>Fomenta producción agrícola y ganadera responsable.</p>
+        <h4>Temas</h4>
+        <ul>
+          <li>Manejo de cultivos y ganado</li>
+          <li>Conservación ambiental</li>
+          <li>Uso responsable de recursos</li>
+          <li>Planificación agrícola</li>
+          <li>Gestión ambiental</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="flip-card fade-slide">
+    <div class="flip-card-inner">
+      <div class="flip-card-front"><h3>Hogar</h3><p>Cocina, costura y administración doméstica.</p></div>
+      <div class="flip-card-back">
+        <h4>Resumen</h4>
+        <p>Habilidades prácticas para la vida diaria y organización del hogar.</p>
+        <h4>Temas</h4>
+        <ul>
+          <li>Técnicas de cocina saludable</li>
+          <li>Costura y reparación de ropa</li>
+          <li>Planificación de menús</li>
+          <li>Administración de recursos</li>
+          <li>Higiene y nutrición familiar</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="flip-card fade-slide">
+    <div class="flip-card-inner">
+      <div class="flip-card-front"><h3>Soldadura</h3><p>Técnicas seguras para unir metales.</p></div>
+      <div class="flip-card-back">
+        <h4>Resumen</h4>
+        <p>Diferentes técnicas de soldadura, seguridad industrial y proyectos prácticos.</p>
+        <h4>Temas</h4>
+        <ul>
+          <li>Tipos de soldadura</li>
+          <li>Seguridad y equipo de protección</li>
+          <li>Unión de piezas metálicas</li>
+          <li>Proyectos prácticos</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer1 bg-dark text-white pt-4">
+  <div class="container text-center">
+    <img src="images/MONOGRAMA.gif" alt="Logo IPFM" class="footer-logo mb-3" />
+    <p class="mb-1">Morazán, Yoro, Honduras C.A.</p>
+    <p class="frase-transformar">“Educamos para transformar”</p>
+    <p class="small">© Dayana Rosa</p>
+  </div>
+  <section class="pie3 d-flex flex-column flex-md-row justify-content-around align-items-center px-4 pb-4">
+    <div class="footer-mapa mb-3">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3874.6917487031265!2d-87.58275362583912!3d15.315089257896138!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f66c123e9f416e7%3A0xf91adf4b0e29b535!2sInstituto%20Polivalente%20Francisco%20Moraz%C3%A1n!5e0!3m2!1ses!2shn!4v1719180000000!5m2!1ses!2shn"
+        width="200" height="120" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+    <div class="footer-redes mb-3">
+      <a href="https://wa.me/50494681069" target="_blank">
+        <img src="images/5cf95ae8c3143.png" alt="WhatsApp" class="whatsapp-icon" />
+      </a>
+    </div>
+  </section>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Modo oscuro
+const body = document.body;
+const toggleBtn = document.getElementById('modo-toggle');
+if(localStorage.getItem('modo')==='oscuro') body.classList.add('modo-oscuro');
+toggleBtn.addEventListener('click', () => {
+  body.classList.toggle('modo-oscuro');
+  localStorage.setItem('modo', body.classList.contains('modo-oscuro')?'oscuro':'claro');
+});
+
+// Scroll appear
+const cards = document.querySelectorAll('.fade-slide');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('show'); });
+},{threshold:0.2});
+cards.forEach(card => observer.observe(card));
+
+// Progress bar
+window.addEventListener('load', () => {
+  const progress = document.getElementById('progress-hours');
+  progress.style.width = '100%';
+  progress.textContent = '15 / 15 horas';
+});
+
+// Flip cards
+document.querySelectorAll('.flip-card').forEach(card => {
+  const inner = card.querySelector('.flip-card-inner');
+  let flipped = false;
+  card.addEventListener('click', () => {
+    flipped = !flipped;
+    inner.style.transform = flipped ? 'rotateY(180deg)' : 'rotateY(0deg)';
+  });
+});
+</script>
+</body>
+</html>

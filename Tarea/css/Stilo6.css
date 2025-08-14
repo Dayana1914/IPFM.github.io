@@ -1,0 +1,351 @@
+@charset "utf-8";
+/* CSS Document */
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background-image: url('images/hero-bg.jpg'); /* Cambia a tu imagen de fondo preferida */
+      background-attachment: fixed;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      color: #ffc107;
+      text-shadow: 0 0 12px rgba(0,0,0,0.7);
+      padding: 80px 15px 100px;
+      border-radius: 0 0 70px 70px / 30% 30% 70% 70%;
+      transition: background-position 0.3s ease;
+    }
+    .hero-logo {
+      filter: drop-shadow(0 0 12px #ffc107);
+    }
+    /* Hero gris con logo */
+.hero {
+  background-color: #6c757d; /* gris bootstrap */
+  color: white;
+  padding: 40px 15px;
+  border-radius: 5px;
+  margin-bottom: 30px;
+}
+
+.hero-logo {
+  max-width: 150px;
+}
+
+/* Títulos */
+.titulo-principal {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #ffc107;
+  text-shadow: 0 0 8px #ffc107aa;
+  margin-bottom: 0.5rem;
+}
+
+.lema-secundario {
+  font-size: 1.3rem;
+  font-style: italic;
+}
+@media (max-width: 576px) {
+  .titulo-principal {
+    font-size: 2rem;
+  }
+  .hero-logo {
+    max-width: 120px;
+  }
+}
+@media (max-width: 576px) {
+  .titulo-principal {
+    font-size: 2rem;
+  }
+  .hero-logo {
+    max-width: 120px;
+  }
+
+  /* Frase flotante se hace más pequeña y menos intrusiva */
+  .frase-inspiradora {
+    max-width: 200px;
+    font-size: 0.8rem;
+    padding: 10px 15px;
+    bottom: 10px;
+    left: 10px;
+  }
+}
+/* Tarjeta 3D explicativa */
+.tarjeta-3d {
+  width: 320px;
+  height: 400px;
+  margin: 40px auto;
+  perspective: 1600px;
+  cursor: pointer;
+  transition: transform 0.5s ease;
+}
+
+.tarjeta-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(255, 193, 7, 0.7);
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(.03,.98,.52,.99);
+  background: linear-gradient(135deg, #007bff, #00c6ff);
+  color: white;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.tarjeta-3d:hover .tarjeta-inner,
+.tarjeta-3d:focus .tarjeta-inner {
+  transform: rotateY(180deg);
+  box-shadow: 0 25px 50px rgba(255, 193, 7, 0.95);
+  outline: none;
+}
+
+.tarjeta-front, .tarjeta-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.tarjeta-front {
+  font-weight: 700;
+  font-size: 1.6rem;
+  letter-spacing: 1.4px;
+}
+
+.tarjeta-front i {
+  font-size: 5rem;
+  margin-bottom: 25px;
+  color: #ffc107;
+  text-shadow: 0 0 12px #ffc107;
+  animation: brillo 3s infinite alternate ease-in-out;
+}
+
+.tarjeta-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(135deg, #17a2b8, #138496);
+  font-weight: 500;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: #e0e0e0;
+  padding-top: 40px;
+  box-shadow: inset 0 0 25px #00000080;
+  border: 3px solid #ffc107;
+  border-radius: 20px;
+}
+
+.tarjeta-back button {
+  margin-top: 35px;
+  background-color: #ffc107;
+  border: none;
+  color: #222;
+  padding: 14px 34px;
+  font-weight: 700;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: background-color 0.35s ease, box-shadow 0.35s ease;
+  box-shadow: 0 0 18px #ffc107;
+  font-size: 1.15rem;
+  letter-spacing: 1.2px;
+}
+
+.tarjeta-back button:hover {
+  background-color: #e6b800;
+  box-shadow: 0 0 30px #e6b800;
+  color: #000;
+}
+
+@keyframes brillo {
+  from {
+    text-shadow: 0 0 12px #ffc107;
+  }
+  to {
+    text-shadow: 0 0 28px #fff26a;
+  }
+}
+
+.habilidades .card {
+  border-radius: 12px;
+  border: 2px solid #ffc107;
+  background-color: white;
+  color: #212529;
+  transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.habilidades .card:hover {
+  background-color: #ffc107;
+  color: #212529;
+  cursor: pointer;
+  box-shadow: 0 0 15px #ffc107;
+}
+
+
+/* Animación de brillo para icono */
+@keyframes brillar {
+  from {
+    text-shadow: 0 0 5px #ffc107;
+  }
+  to {
+    text-shadow: 0 0 20px #ffc107;
+  }
+}
+
+/* Sección de habilidades */
+.habilidades {
+  background: #f8f9fa;
+}
+.titulo-seccion {
+  font-weight: 700;
+  font-size: 2.5rem;
+  color: #007bff;
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+/* Fade-in para animaciones */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.8s ease-out;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Carousel */
+/* Sección del carrusel - sin caja */
+.carousel-frases {
+  padding: 60px 20px;
+  max-width: 800px;
+  margin: 0 auto 50px;
+  position: relative;
+}
+
+/* Frases */
+.carousel-frases .frase {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-style: italic;
+  color: #222;
+  text-align: center;
+  line-height: 1.6;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* Autor de la frase */
+.carousel-frases .frase small {
+  display: block;
+  margin-top: 12px;
+  font-size: 1rem;
+  font-style: normal;
+  color: #555;
+}
+
+/* Activar la frase visible */
+.carousel-item.active .frase {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Botones de control - más sutiles */
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  background-color: rgba(0,0,0,0.4);
+  border-radius: 50%;
+  padding: 6px;
+  opacity: 0.6;
+}
+
+.carousel-control-prev-icon:hover,
+.carousel-control-next-icon:hover {
+  transform: scale(1.15);
+  transition: transform 0.3s ease;
+}
+
+/* Indicadores (dots) */
+.carousel-indicators li {
+  background-color: #555;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  opacity: 0.5;
+}
+
+.carousel-indicators .active {
+  opacity: 1;
+}
+
+/* Animación fade-in general */
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 1s forwards;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+
+/* Botón modo oscuro */
+body.oscuro {
+  background-color: #121212;
+  color: #eee;
+}
+body.oscuro a {
+  color: #ffc107;
+}
+body.oscuro .navbar-dark {
+  background-color: #222 !important;
+}
+body.oscuro .card {
+  background-color: #222;
+  color: #eee;
+  border-color: #444;
+}
+body.oscuro .list-group-item {
+  background-color: #222;
+  color: #eee;
+  border-color: #444;
+}
+body.oscuro .btn-warning {
+  background-color: #ffc107;
+  color: #222;
+}
+
+.footer1 {
+  background-color:#222; color:#eee; padding:30px 0; text-align:center;
+}
+.footer1 img { width:100px; margin-bottom:10px; filter:drop-shadow(0 0 2px #f3d250); }
+.footer1 p { margin:3px 0; font-weight:400; font-size:0.9rem; }
+.footer1 .frase-transformar { font-style:italic; font-weight:700; color:#f3d250; margin-bottom:5px; font-size:1.1rem; }
+.footer1 .pie3 { border-top:1px solid #444; margin-top:30px; padding-top:15px; }
+/* Adaptaciones responsive */
+@media (max-width: 768px) {
+  .tarjeta-3d {
+    width: 280px;
+    height: 360px;
+  }
+}

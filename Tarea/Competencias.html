@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Competencias Institucionales - IPFM</title>
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- AOS (Animate On Scroll) -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <!-- GLightbox -->
+  <link href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+  
+  <style>
+    :root {
+      --ipfm-gold: #d4af37;
+      --ipfm-text: #1f2937;
+      --ipfm-muted: #6b7280;
+      --bg-soft: #f7f7f9;
+      --card: #ffffff;
+      --shadow: 0 10px 30px rgba(0,0,0,.08);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg-soft);
+      color: var(--ipfm-text);
+      padding-top: 70px; /* espacio para navbar fixed */
+    }
+
+    /* MENU - NO TOCAR, tu CSS dorado */
+/* Navbar personalizado */
+.navbar {
+  background-color: #36373E
+}
+
+.navbar-brand {
+  font-weight: bold;
+  font-size: 1.7rem;
+  color: #ffc107 !important;
+}
+
+.nav-link {
+  font-weight: 600;
+  font-size: 1rem;
+  color: #f8f9fa !important; /* texto claro para contraste, puedes cambiarlo */
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #ffc107 !important;
+}
+
+.navbar-toggler {
+  border-color: rgba(255,255,255,0.1);
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba(248,249,250,1)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
+
+    /* Botón modo oscuro */
+    #modo-toggle {
+      font-weight: 700;
+      border-radius: 25px;
+      padding: 6px 14px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(180deg,#fff 0%, #fafafa 40%, #f3f4f6 100%);
+      position: relative;
+      overflow: hidden;
+      padding: 40px 0 60px;
+    }
+    .hero .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(35px);
+      opacity: .35;
+    }
+    .hero .orb.o1 {
+      width: 420px;
+      height: 420px;
+      right: -120px;
+      top: -80px;
+      background: radial-gradient(#ffe6a6,#ffd87300);
+    }
+    .hero .orb.o2 {
+      width: 320px;
+      height: 320px;
+      left: -100px;
+      bottom: -80px;
+      background: radial-gradient(#a6c8ff,#a6c8ff00);
+    }
+
+    .section { padding: 70px 0; }
+    .section-title { font-weight: 800; letter-spacing: .2px; }
+    .section-lead { color: var(--ipfm-muted); }
+
+    /* Tarjetas */
+    .pro-card {
+      background: var(--card);
+      border: 1px solid #ececf1;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      transition: transform .35s ease, box-shadow .35s ease;
+    }
+    .pro-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0,0,0,.12);
+    }
+
+    /* Secciones con color de acento */
+    .sec-matematicas { background: #0d6efd14; }
+    .sec-quim { background: #10b98114; }
+    .sec-banda { background: #6c757d14; }
+    .sec-danza { background: #f59e0b14; }
+
+    /* Galería */
+    .gallery img { border-radius: 14px; }
+    .gallery a { display: block; position: relative; }
+    .gallery a::after {
+      content: "\f002";
+      font-family: "Bootstrap Icons";
+      position: absolute;
+      inset: auto 10px 10px auto;
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      color: #111;
+      font-size: 1rem;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: all .25s ease;
+    }
+    .gallery a:hover::after { opacity: 1; transform: none; }
+
+    /* Video wrapper */
+    .video-wrap {
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid #ececf1;
+    }
+
+    /* Footer */
+    .footer1 {
+      background-color:#222; color:#eee; padding:30px 0; text-align:center;
+    }
+    .footer1 img { width:100px; margin-bottom:10px; filter:drop-shadow(0 0 2px #f3d250); }
+    .footer1 p { margin:3px 0; font-weight:400; font-size:0.9rem; }
+    .footer1 .frase-transformar { font-style:italic; font-weight:700; color:#f3d250; margin-bottom:5px; font-size:1.1rem; }
+    .footer1 .pie3 { border-top:1px solid #444; margin-top:30px; padding-top:15px; }
+
+    /* Modo oscuro / claro */
+    body.modo-oscuro { background-color:#121212; color:#ddd; }
+    body.modo-oscuro .pro-card,
+    body.modo-oscuro .video-wrap { background-color:#1e1e1e; color:#f3d250; box-shadow:0 4px 10px rgba(243,210,80,.3); }
+    body.modo-oscuro .gallery a::after { background:#333; color:#f3d250; }
+    body.modo-oscuro .footer1 { background-color:#000; color:#f3d250; }
+    body.modo-oscuro .footer1 p { color:#f3d250; }
+  </style>
+
+</head>
+<body data-bs-spy="scroll" data-bs-target=".navbar" data-bs-offset="80" tabindex="0">
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg  fixed-top">
+    <a class="navbar-brand" href="Index.html">IPFM</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="Index.html">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="Historia.html">Quiénes somos</a></li>
+        <li class="nav-item"><a class="nav-link" href="ofertas.html">Ofertas Académicas</a></li>
+        <li class="nav-item"><a class="nav-link" href="Competencias.html">Competencias</a></li>
+        <li class="nav-item"><a class="nav-link" href="Eventos.html">Eventos</a></li>
+        <li class="nav-item"><a class="nav-link" href="Contacto.html">Contacto</a></li>
+        <li class="nav-item"><a class="nav-link" href="Prematricula.html">Prematricula</a></li>
+        <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+          <button id="modo-toggle" class="btn btn-warning">🌙 Modo Oscuro</button>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+
+
+  <!-- HERO -->
+  <header class="hero py-5">
+    <div class="orb o1"></div>
+    <div class="orb o2"></div>
+    <div class="container py-3">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-6" data-aos="fade-right">
+          <h1 class="display-5 fw-bold mb-3">Competencias <span class="text-gold">Institucionales</span></h1>
+          <p class="lead text-secondary">Un espacio para celebrar el talento del IPFM con estándares profesionales: claridad visual, información completa y animaciones sobrias.</p>
+          <div class="d-flex flex-wrap gap-2 mt-3">
+            <a href="#matematicas" class="btn btn-dark">Ir a Matemáticas</a>
+            <a href="#quimica" class="btn btn-outline-dark">Ir a Química</a>
+          </div>
+        </div>
+        <div class="col-lg-6" data-aos="fade-left">
+          <div class="ratio ratio-16x9 video-wrap">
+            <iframe class="rounded" src="images/Video isaac.mp4" title="Presentación IPFM" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+<section id="matematicas" class="section sec-matematicas">
+  <div class="container">
+    <div class="row g-4 align-items-center">
+
+      <!-- Texto y experiencia -->
+      <div class="col-lg-6" data-aos="fade-right">
+        <h2 class="section-title h1 mb-2">Competencia en Matemáticas</h2>
+        <p class="section-lead">
+          Razonamiento lógico, resolución de problemas y pensamiento analítico. 
+          Evaluación de ejercicios, proyectos y competencias matemáticas.
+        </p>
+        <div class="pro-card p-4 mt-3">
+          <h6 class="mb-1">Experiencia Destacada</h6>
+          <p class="mb-0">
+            Participó representando al PAIE en la <strong>Olimpiada Internacional de Matemáticas</strong>. 
+            Resolví problemas complejos, diseñó estrategias efectivas y defendió soluciones con claridad y precisión.
+          </p>
+        </div>
+      </div>
+
+      <!-- Galería -->
+      <div class="col-lg-6" data-aos="fade-left">
+        <div class="row g-3 gallery" data-gallery="matematicas">
+          <div class="col-6 col-md-4">
+            <a href="images/L compe.jpg" class="glightbox" data-gallery="matematicas">
+              <img src="images/L compe.jpg" class="img-fluid rounded" alt="Matemáticas 1" />
+            </a>
+          </div>
+          <div class="col-6 col-md-4">
+            <a href="images/Juramentacion.jpg" class="glightbox" data-gallery="matematicas">
+              <img src="images/Juramentacion.jpg" class="img-fluid rounded" alt="Matemáticas 2" />
+            </a>
+          </div>
+          <div class="col-12 col-md-4">
+            <a href="images/Grupo.jpg" class="glightbox" data-gallery="matematicas">
+              <img src="images/Grupo.jpg" class="img-fluid rounded" alt="Matemáticas 3" />
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  <!-- CONTENIDO (secciones Matemáticas, Química, Bandas, Danza) -->
+<section id="quimica" class="section sec-quim">
+  <div class="container">
+    <div class="row align-items-center g-4">
+
+      <!-- Texto y experiencia -->
+      <div class="col-lg-6 order-lg-2" data-aos="fade-left">
+        <h2 class="section-title h1 mb-2">Competencia de Química</h2>
+        <p class="section-lead">
+          Experimentación segura, análisis de resultados y comunicación científica. 
+          Pruebas de laboratorio, cuestionarios técnicos y presentación de proyectos.
+        </p>
+        <div class="pro-card p-4 mt-3">
+          <h6 class="mb-1">Experiencia Destacada</h6>
+          <p class="mb-0">
+            Participó representando al PAIE en Brasil en la <strong>International Mendeleev Olympiad</strong>. 
+            Diseñó un protocolo para identificar iones en mezclas desconocidas, registró evidencia fotográfica, 
+            controló variables y defendió conclusiones basadas en datos científicos.
+          </p>
+        </div>
+      </div>
+
+      <!-- Video y galería -->
+      <div class="col-lg-6 order-lg-1" data-aos="fade-right">
+        <div class="ratio ratio-16x9 video-wrap mb-3">
+          <video id="video-quim" controls style="width: 100%; height: auto;" poster="quimica-poster.jpg">
+            <source src="images/isaac brasil.mp4" type="video/mp4" />
+            Tu navegador no soporta video HTML5.
+          </video>
+        </div>
+
+        <div class="row g-3 gallery" data-gallery="quim">
+          <div class="col-6 col-md-4">
+            <a href="images/Isaac.jpg" class="glightbox" data-gallery="quim">
+              <img src="images/Isaac.jpg"class="img-fluid rounded" alt="Química 1" />
+            </a>
+          </div>
+          <div class="col-6 col-md-4">
+            <a href="images/Forest.jpg" class="glightbox" data-gallery="quim">
+              <img src="images/Forest.jpg"class="img-fluid rounded" alt="Química 2" />
+            </a>
+          </div>
+          <div class="col-12 col-md-4">
+            <a href="images/panamericana.jpg"class="glightbox" data-gallery="quim">
+              <img src="images/panamericana.jpg" class="img-fluid rounded" alt="Química 3" />
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+  <section id="bandas" class="section sec-banda">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-5" data-aos="fade-right">
+          <h2 class="section-title h1 mb-2">Bandas de Guerra</h2>
+          <p class="section-lead">Disciplina, coordinación y presencia escénica. Evaluación por precisión rítmica, formación y sincronía.</p>
+          <ul class="mb-0 text-secondary">
+            <li>Repertorio marcial y ejecución técnica</li>
+            <li>Uniformidad y protocolo</li>
+            <li>Trabajo en conjunto</li>
+          </ul>
+        </div>
+        <div class="col-lg-7" data-aos="fade-left">
+          <div class="row g-3 gallery" data-gallery="bandas">
+            <div class="col-6 col-md-4"><a href="images/Banda.jpg" class="glightbox" data-gallery="bandas"><img src="images/Banda.jpg"  class="img-fluid" alt="Banda 1" /></a></div>
+            <div class="col-6 col-md-4"><a href="images/liras.jpg" class="glightbox" data-gallery="bandas"><img src="images/liras.jpg"  class="img-fluid" alt="Banda 2" /></a></div>
+     
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="danza" class="section sec-danza">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-6" data-aos="fade-right">
+          <h2 class="section-title h1 mb-2">Danza Folklórica</h2>
+          <p class="section-lead">Expresión cultural, ritmo y tradición. Evaluación de coreografía, vestuario y sincronía grupal.</p>
+          <div class="pro-card p-4 mt-3">
+            <h6 class="mb-1">Experiencia</h6>
+            <p class="mb-0">“Cada presentación es un homenaje a nuestras raíces. Trabajamos duro para que cada paso y gesto cuente una historia.”</p>
+          </div>
+        </div>
+        <div class="col-lg-6" data-aos="fade-left">
+          <div class="row g-3 gallery" data-gallery="danza">
+            <div class="col-6 col-md-4"><a href="images/Danza.jpg" class="glightbox" data-gallery="danza"><img src="images/Danza.jpg"  class="img-fluid" alt="Danza 1" /></a></div>
+            <div class="col-6 col-md-4"><a href="images/Compe.jpg" class="glightbox" data-gallery="danza"><img src="images/Compe.jpg"  class="img-fluid" alt="Danza 2" /></a></div>
+            <div class="col-12 col-md-4"><a href="images/Folklore.jpg" class="glightbox" data-gallery="danza"><img src="images/Folklore.jpg" class="img-fluid" alt="Danza 3" /></a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+   <footer class="footer1 bg-dark text-white pt-4" role="contentinfo">
+    <div class="container text-center">
+      <img src="images/MONOGRAMA.gif" alt="Logo IPFM" class="footer-logo mb-3" />
+      <p class="mb-1">Morazán, Yoro, Honduras C.A.</p>
+      <p class="frase-transformar">“Educamos para transformar”</p>
+      <p class="small">© Dayana Rosa</p>
+    </div>
+    <section class="pie3 d-flex flex-column flex-md-row justify-content-around align-items-center px-4 pb-4">
+      <div class="footer-mapa mb-3">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3874.6917487031265!2d-87.58275362583912!3d15.315089257896138!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f66c123e9f416e7%3A0xf91adf4b0e29b535!2sInstituto%20Polivalente%20Francisco%20Moraz%C3%A1n!5e0!3m2!1ses!2shn!4v1719180000000!5m2!1ses!2shn"
+          width="200"
+          height="120"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy"
+          aria-label="Mapa ubicación IPFM"
+        ></iframe>
+      </div>
+      <div class="footer-redes mb-3">
+        <a href="https://wa.me/50494681069" target="_blank" aria-label="WhatsApp IPFM">
+          <img src="images/5cf95ae8c3143.png" alt="WhatsApp" class="whatsapp-icon" />
+        </a>
+      </div>
+		
+    </section>
+  </footer>
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+  <script>
+    // Inicializar AOS y GLightbox
+    AOS.init({ duration: 1000, once: true, easing: 'ease-out-cubic' });
+    const lightbox = GLightbox({ selector: '.glightbox' });
+
+    // Modo oscuro
+    const btnModo = document.getElementById('modo-toggle');
+    const textoModo = document.getElementById('modo-texto');
+
+    // Cargar preferencia
+    if(localStorage.getItem('modo') === 'oscuro') {
+      document.body.classList.add('modo-oscuro');
+      textoModo.textContent = '☀️ Modo Claro';
+      btnModo.setAttribute('aria-pressed','true');
+    }
+
+    btnModo.addEventListener('click', () => {
+      document.body.classList.toggle('modo-oscuro');
+      const esOscuro = document.body.classList.contains('modo-oscuro');
+      textoModo.textContent = esOscuro ? '☀️ Modo Claro' : '🌙 Modo Oscuro';
+      btnModo.setAttribute('aria-pressed', esOscuro ? 'true' : 'false');
+      localStorage.setItem('modo', esOscuro ? 'oscuro' : 'claro');
+    });
+  </script>
+</body>
+</html>
+	  
+

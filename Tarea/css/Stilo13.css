@@ -1,0 +1,248 @@
+/* ======== CSS General ======== */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #fff;
+  color: #222;
+  padding-top: 70px; /* espacio para navbar fijo */
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* ======== Navbar ======== */
+.navbar-brand {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  font-size: 1.8rem;
+  color: #ffc107 !important;
+  text-shadow: 0 0 5px #ffc107aa;
+}
+
+.navbar-nav .nav-link {
+  font-family: 'Open Sans', sans-serif;
+  font-weight: 600;
+  color: #ffc107 !important;
+  transition: 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-item.active .nav-link {
+  color: #eee !important;
+  text-shadow: 0 0 10px #ffd700cc;
+}
+
+#modo-toggle {
+  font-weight: 600;
+}
+
+/* ======== Hero ======== */
+.hero {
+  background-color: #6c757d; /* gris */
+  color: white;
+  padding: 40px 15px;
+  border-radius: 5px;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.hero-logo {
+  max-width: 180px;
+  height: auto;
+  margin: 0 auto 15px;
+  display: block;
+  border-radius: 50%;
+  box-shadow: 0 0 15px 4px #ffc107cc;
+}
+
+.titulo-principal {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #ffc107;
+  text-shadow: 0 0 8px #ffc107aa;
+  margin-bottom: 0.5rem;
+}
+
+.lema-secundario {
+  font-size: 1.3rem;
+  font-style: italic;
+}
+
+/* ======== Tarjetas de eventos ======== */
+.evento-card .card {
+  border-radius: 15px;
+  border: 4px solid transparent;
+  background-clip: padding-box;
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow:
+    0 0 5px #ffc107,
+    0 0 10px #ffd700,
+    0 0 20px #ffea00,
+    0 0 40px #ffea00cc;
+  cursor: pointer;
+}
+
+.evento-card .card::before {
+  content: "";
+  position: absolute;
+  top: -4px; left: -4px; right: -4px; bottom: -4px;
+  border-radius: 19px;
+  pointer-events: none;
+  box-shadow:
+    0 0 15px #ffc107,
+    0 0 25px #ffd700,
+    0 0 35px #ffea00,
+    0 0 50px #ffea0099;
+  animation: brillo3D 3s ease-in-out infinite alternate;
+  z-index: -1;
+}
+
+@keyframes brillo3D {
+  0% {
+    filter: drop-shadow(0 0 5px #ffc107);
+  }
+  100% {
+    filter: drop-shadow(0 0 20px #ffea00);
+  }
+}
+
+.evento-card .card:hover {
+  transform: translateY(-10px);
+  box-shadow:
+    0 0 10px #ffc107,
+    0 0 20px #ffd700,
+    0 0 30px #ffea00,
+    0 0 60px #ffea00cc;
+}
+
+.evento-card .card-img-top {
+  border-top-left-radius: 11px;
+  border-top-right-radius: 11px;
+  max-height: 180px;
+  object-fit: cover;
+}
+
+.evento-card .card-body {
+  color: #222;
+}
+
+.evento-card .card-title {
+  font-weight: 700;
+  font-size: 1.3rem;
+}
+
+.evento-card .card-text {
+  font-size: 1rem;
+  color: #444;
+}
+
+/* ======== Botón ver más ======== */
+.btn-warning {
+  background: #ffc107;
+  border-color: #ffc107;
+  font-weight: 700;
+  box-shadow: 0 0 10px #ffdd57;
+  transition: background-color 0.3s ease;
+}
+
+.btn-warning:hover {
+  background-color: #e0a800;
+  border-color: #d39e00;
+}
+
+/* ======== Modal oscuro ======== */
+.modal-content.bg-dark {
+  background-color: #343a40 !important;
+  color: white;
+}
+
+/* ======== Footer ======== */
+.footer1 {
+  background-color: #212529;
+  color: white;
+  text-align: center;
+  padding-top: 20px;
+}
+
+.footer-logo {
+  width: 130px;
+  height: auto;
+  margin-bottom: 10px;
+}
+
+.frase-transformar {
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.pie3 {
+  background-color: #111;
+  margin-top: 15px;
+  padding-top: 15px;
+  padding-bottom: 15px;
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.footer-mapa iframe {
+  border-radius: 10px;
+  box-shadow: 0 0 15px #444;
+}
+
+.footer-redes img.whatsapp-icon {
+  width: 40px;
+  height: 40px;
+  filter: drop-shadow(0 0 3px #25d366);
+  transition: transform 0.3s ease;
+}
+
+.footer-redes img.whatsapp-icon:hover {
+  transform: scale(1.2);
+}
+
+/* ======== Modo Oscuro ======== */
+body.oscuro {
+  background-color: #121212 !important;
+  color: #ddd !important;
+}
+
+body.oscuro .navbar {
+  background-color: #222 !important;
+}
+
+body.oscuro .navbar-brand,
+body.oscuro .navbar-nav .nav-link {
+  color: #ffcc00 !important;
+  text-shadow: 0 0 8px #ffcc0099;
+}
+
+body.oscuro .navbar-nav .nav-link:hover,
+body.oscuro .navbar-nav .nav-item.active .nav-link {
+  color: #fff !important;
+  text-shadow: 0 0 12px #fffccc;
+}
+
+body.oscuro .evento-card .card {
+  background-color: #222;
+  color: #eee;
+  box-shadow:
+    0 0 5px #ffd700,
+    0 0 15px #ffea00cc;
+}
+
+body.oscuro .footer1 {
+  background-color: #111;
+  color: #ddd;
+}
+
+/* ======== Responsive ======== */
+@media (max-width: 767px) {
+  .titulo-principal {
+    font-size: 2.2rem;
+  }
+  .evento-card .card-img-top {
+    max-height: 140px;
+  }
+}

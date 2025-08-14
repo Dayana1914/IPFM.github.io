@@ -1,0 +1,385 @@
+/* Estilos generales */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #444;
+  background-color: #fff;
+  scroll-behavior: smooth;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  padding-top: 70px; /* para navbar fijo */
+}
+
+/* Navbar */
+.navbar-brand {
+  font-weight: bold;
+  font-size: 1.7rem;
+  color: #ffc107 !important;
+}
+
+.nav-link {
+  font-weight: 600;
+  font-size: 1rem;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #ffc107 !important;
+}
+
+/* Botón modo oscuro en navbar */
+#modo-toggle {
+  font-weight: 700; border-radius: 25px; padding: 6px 14px;
+  font-size: 0.9rem; cursor: pointer; background: #ffc107;
+  color: #000; border: none;
+}
+#modo-toggle:hover { background:#e6b800; }
+
+/* Hero */
+.hero .titulo-principal {
+  color: #003366;
+  font-weight: 800;
+  font-size: 2.8rem;
+  letter-spacing: 3px;
+  text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.2);
+}
+.hero .lema-secundario {
+  font-size: 1.3rem;
+  color: #555;
+  font-style: italic;
+  margin-top: 0.3rem;
+}
+
+/* Cards (programas académicos y noticias) */
+.card {
+  border-radius: 15px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover, .card:focus-within {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(243, 210, 80, 0.3);
+}
+.card-title {
+  color: #003366 !important;
+}
+.btn-outline-primary {
+  border-color: #f3d250;
+  color: #003366;
+  font-weight: 600;
+}
+.btn-outline-primary:hover {
+  background-color: #f3d250;
+  color: #003366;
+  border-color: #f3d250;
+}
+
+/* Flip Cards */
+.flip-card {
+  background-color: #EFE26F;
+  width: 180px;
+  height: 140px;
+  perspective: 1000px;
+  margin: 0 15px 30px;
+  cursor: pointer;
+  border-radius: 15px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+  transition: transform 0.6s;
+}
+.flip-card:focus {
+  outline: 3px solid #f3d250;
+}
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+  border-radius: 15px;
+}
+.flip-card:hover .flip-card-inner,
+.flip-card:focus .flip-card-inner {
+  transform: rotateY(180deg);
+}
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  backface-visibility: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #003366;
+  background: #f9f9f9;
+  box-shadow: inset 0 0 15px rgba(243, 210, 80, 0.2);
+}
+.flip-card-back {
+  background: #003366;
+  color: #f3d250;
+  transform: rotateY(180deg);
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+
+/* Accordion Preguntas Frecuentes */
+.accordion {
+  border-bottom: 1px solid #ccc;
+  margin-bottom: 10px;
+}
+.accordion-header {
+  background-color: #f9f9f9;
+  cursor: pointer;
+  padding: 12px 20px;
+  font-weight: 700;
+  color: #003366;
+  border-radius: 8px;
+  user-select: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background-color 0.3s ease;
+}
+.accordion-header:hover, .accordion-header:focus {
+  background-color: #f3d250;
+  color: #003366;
+  outline: none;
+}
+.accordion-arrow {
+  font-size: 1.1rem;
+  color: #003366;
+  transition: transform 0.3s ease;
+}
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  padding: 0 20px 0 20px;
+  font-size: 1rem;
+  color: #555;
+}
+
+/* Testimonios Mejorados */
+.testimonial-card {
+  border-radius: 12px;
+  background: #f9f9f9;
+  box-shadow:
+    inset 0 0 15px rgba(243, 210, 80, 0.15),
+    0 4px 10px rgba(0, 51, 102, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.testimonial-card:hover, .testimonial-card:focus-within {
+  transform: translateY(-8px);
+  box-shadow:
+    inset 0 0 20px rgba(243, 210, 80, 0.3),
+    0 8px 20px rgba(0, 51, 102, 0.2);
+}
+.testimonial-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #f3d250;
+  box-shadow: 0 0 8px rgba(243, 210, 80, 0.6);
+}
+.testimonial-name {
+  color: #003366;
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+.testimonial-role {
+  color: #f3d250;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.testimonial-text {
+  font-style: italic;
+  color: #444;
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+/* Footer */
+.footer1 {
+  background-color: #222;
+  color: #eee;
+  padding-top: 30px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.footer-logo {
+  width: 100px;
+  filter: drop-shadow(0 0 2px #f3d250);
+}
+.frase-transformar {
+  font-style: italic;
+  font-weight: 700;
+  color: #f3d250;
+  margin-bottom: 5px;
+  font-size: 1.1rem;
+}
+.footer1 p {
+  margin: 3px 0;
+  font-weight: 400;
+  font-size: 0.9rem;
+}
+.pie3 {
+  border-top: 1px solid #444;
+  margin-top: 30px;
+}
+.footer-mapa iframe {
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(243, 210, 80, 0.4);
+}
+.whatsapp-icon {
+  width: 36px;
+  filter: drop-shadow(0 0 2px #25D366);
+  transition: transform 0.3s ease;
+}
+.whatsapp-icon:hover, .whatsapp-icon:focus {
+  transform: scale(1.1);
+  outline: none;
+}
+
+/* Modo Oscuro */
+body.modo-oscuro {
+  background-color: #121212;
+  color: #ddd;
+}
+body.modo-oscuro .navbar {
+  background-color: #000 !important;
+}
+body.modo-oscuro .navbar .navbar-brand,
+body.modo-oscuro .navbar .nav-link {
+  color: #f3d250 !important;
+}
+body.modo-oscuro .navbar .nav-link:hover {
+  color: #fff !important;
+}
+body.modo-oscuro .card {
+  background-color: #1e1e1e;
+  color: #ccc;
+  box-shadow: 0 4px 10px rgba(243, 210, 80, 0.3);
+}
+body.modo-oscuro .flip-card-front {
+  background-color: #333;
+  color: #f3d250;
+  box-shadow: inset 0 0 15px rgba(243, 210, 80, 0.3);
+}
+body.modo-oscuro .flip-card-back {
+  background-color: #222;
+  color: #f3d250;
+}
+body.modo-oscuro .accordion-header {
+  background-color: #222;
+  color: #f3d250;
+}
+body.modo-oscuro .accordion-header:hover,
+body.modo-oscuro .accordion-header:focus {
+  background-color: #444;
+  color: #f3d250;
+}
+body.modo-oscuro .accordion-content {
+  color: #ddd;
+}
+body.modo-oscuro .testimonial-card {
+  background: #1c1c1c;
+  box-shadow:
+    inset 0 0 15px rgba(243, 210, 80, 0.2),
+    0 4px 10px rgba(243, 210, 80, 0.15);
+  color: #ddd;
+}
+body.modo-oscuro .testimonial-text {
+  color: #ccc;
+}
+body.modo-oscuro .footer1 {
+  background-color: #000;
+  color: #f3d250;
+}
+body.modo-oscuro .footer1 p {
+  color: #f3d250;
+}
+body.modo-oscuro .whatsapp-icon {
+  filter: drop-shadow(0 0 2px #f3d250);
+}
+
+/* Accesibilidad */
+.flip-card:focus {
+  outline: 3px solid #f3d250;
+}
+.accordion-header:focus {
+  outline: 3px solid #f3d250;
+}
+#modo-toggle:focus {
+  outline: 3px solid #f3d250;
+}
+/* Animaciones de entrada con AOS */
+[data-aos] {
+  opacity: 0;
+  transition-property: opacity, transform;
+  transition-duration: 0.8s;
+  transition-timing-function: ease-out;
+  will-change: transform, opacity;
+}
+
+[data-aos].aos-animate {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* Animación para fade-up */
+[data-aos="fade-up"] {
+  transform: translateY(30px);
+}
+
+[data-aos="fade-up"].aos-animate {
+  transform: translateY(0);
+}
+
+/* Animación para fade-left */
+[data-aos="fade-left"] {
+  transform: translateX(-30px);
+}
+
+[data-aos="fade-left"].aos-animate {
+  transform: translateX(0);
+}
+
+/* Animación para fade-right */
+[data-aos="fade-right"] {
+  transform: translateX(30px);
+}
+
+[data-aos="fade-right"].aos-animate {
+  transform: translateX(0);
+}
+
+/* Animación para zoom-in */
+[data-aos="zoom-in"] {
+  transform: scale(0.9);
+}
+
+[data-aos="zoom-in"].aos-animate {
+  transform: scale(1);
+}
+
+/* Hover suave para botones y enlaces */
+.btn, .nav-link {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Transición para el toggle del modo oscuro */
+body {
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* Pequeña animación para el botón de modo oscuro */
+#modo-toggle {
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+#modo-toggle:active {
+  transform: scale(0.95);
+}
+

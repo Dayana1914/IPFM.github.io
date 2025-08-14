@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Eventos - IPFM</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Bootstrap CSS -->
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Open+Sans&display=swap" rel="stylesheet" />
+  <!-- CSS personalizado -->
+  <link rel="stylesheet" href="css/Stilo12.css" />
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <a class="navbar-brand" href="Index.html">IPFM</a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ml-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="Index.html">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="Historia.html">Quiénes somos</a></li>
+        <li class="nav-item"><a class="nav-link" href="ofertas.html">Ofertas Académicas</a></li>
+        <li class="nav-item"><a class="nav-link" href="Competencias.html">Competencias</a></li>
+        <li class="nav-item"><a class="nav-link" href="Eventos.html">Eventos</a></li>
+        <li class="nav-item"><a class="nav-link" href="Contacto.html">Contacto</a></li>
+        <li class="nav-item"><a class="nav-link" href="Prematricula.html">Prematricula</a></li>
+        <li class="nav-item ml-lg-3 mt-2 mt-lg-0">
+          <button id="modo-toggle" class="btn btn-warning">🌙 Modo Oscuro</button>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero text-center mt-5 pt-5">
+    <img src="images/MONOGRAMA.gif" alt="Logo IPFM" class="hero-logo mb-3" />
+    <h1 class="titulo-principal">Eventos Destacados</h1>
+    <p class="lema-secundario">Conoce nuestras celebraciones y actividades</p>
+  </section>
+
+  <!-- EVENTOS PRINCIPALES -->
+  <section class="container mt-4">
+    <div class="row mb-3" id="fila1"></div>
+    <div class="text-center mb-5">
+      <a href="eventos1.html" class="btn btn-warning btn-lg">Ver más eventos 1</a>
+    </div>
+    <div class="row mb-3" id="fila2"></div>
+    <div class="text-center mb-5">
+      <a href="eventos2.html" class="btn btn-warning btn-lg">Ver más eventos 2</a>
+    </div>
+    <div class="row mb-3" id="fila3"></div>
+    <div class="text-center mb-5">
+      <a href="eventos3.html" class="btn btn-warning btn-lg">Ver más eventos 3</a>
+    </div>
+  </section>
+
+  <!-- MODAL -->
+  <div class="modal fade" id="modalEventos" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable" role="document">
+      <div class="modal-content bg-dark text-white">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalEventosLabel">Eventos Detallados</h5>
+          <button type="button" class="close text-white" data-dismiss="modal">&times;</button>
+        </div>
+        <div class="modal-body" id="modalContenido"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer1 bg-dark text-white pt-4">
+    <div class="container text-center">
+      <img src="images/MONOGRAMA.gif" alt="Logo IPFM" class="footer-logo mb-3" />
+      <p class="mb-1">Morazán, Yoro, Honduras C.A.</p>
+      <p class="frase-transformar">“Educamos para transformar”</p>
+      <p class="small">© Dayana Rosa</p>
+    </div>
+    <section class="pie3 d-flex flex-column flex-md-row justify-content-around align-items-center px-4 pb-4">
+      <div class="footer-mapa mb-3">
+        <iframe src="https://www.google.com/maps/embed?pb=..." width="200" height="120" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+      <div class="footer-redes mb-3">
+        <a href="https://wa.me/50494681069" target="_blank">
+          <img src="images/5cf95ae8c3143.png" alt="WhatsApp" class="whatsapp-icon" />
+        </a>
+      </div>
+    </section>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const eventosGrupos = {
+      1: [
+        { titulo: "Lunes Cívico", imagen: "images/lunes.jpg", resumen: "Celebramos a Francisco Morazán con actos cívicos y culturales.", detalle: `<p>El Lunes Cívico es una tradición en honor a Francisco Morazán, con desfiles y participación estudiantil.</p>` },
+        { titulo: "Toma de Posesion de los presidentes", imagen: "images/presidencia.jpg", resumen: "Con orgullo celebramos la toma de posesión del nuevo presidente estudiantil.", detalle: `<p>Elegido por y para los estudiantes, representa liderazgo y responsabilidad.</p>` },
+      
+      ],
+      2: [
+        { titulo: "Día del Estudiante", imagen: "images/estudiante.jpg", resumen: "Actividades recreativas y educativas.", detalle: `<p>Competencias deportivas y culturales.</p>` },
+        { titulo: "Gimnasiada 1", imagen: "images/Gim.jpg", resumen: "Competencias deportivas que fomentan el trabajo en equipo.", detalle: `<p>Distintas disciplinas deportivas en sana competencia.</p>` },
+        { titulo: "Día del Cacique Lempira", imagen: "images/cacique.jpg", resumen: "Homenaje al héroe nacional Lempira.", detalle: `<p>Presentaciones y actividades educativas en honor a Lempira.</p>` }
+      ],
+      3: [
+        { titulo: "15 de Septiembre", imagen: "images/15sept.jpg", resumen: "Celebración de la independencia.", detalle: `<p>Desfiles y actividades patrióticas.</p>` },
+        { titulo: "Aniversario del Colegio", imagen: "images/aniversario.jpg", resumen: "Fiesta y actos conmemorativos por el aniversario.", detalle: `<p>Presentaciones artísticas y reconocimientos.</p>` },
+        { titulo: "Actos de Graduación", imagen: "images/graduacion.jpg", resumen: "Entrega de diplomas a los graduados.", detalle: `<p>Reconocimiento al esfuerzo y dedicación.</p>` }
+      ]
+    };
+
+    function crearTarjetaEvento(evento) {
+      const col = document.createElement("div");
+      col.className = "col-md-4 mb-4";
+      const card = document.createElement("div");
+      card.className = "card-evento";
+      const img = document.createElement("img");
+      img.src = evento.imagen || "images/placeholder.jpg";
+      img.alt = evento.titulo;
+      const contenido = document.createElement("div");
+      contenido.className = "contenido";
+      const title = document.createElement("h3");
+      title.textContent = evento.titulo;
+      const resumen = document.createElement("p");
+      resumen.textContent = evento.resumen;
+      const btn = document.createElement("a");
+      btn.href = "#";
+      btn.textContent = "Ver más";
+      btn.addEventListener("click", e => {
+        e.preventDefault();
+        abrirModal(evento);
+      });
+      contenido.append(title, resumen, btn);
+      card.append(img, contenido);
+      col.appendChild(card);
+      return col;
+    }
+
+    function abrirModal(evento) {
+      document.getElementById("modalContenido").innerHTML = `<h3>${evento.titulo}</h3>${evento.detalle}`;
+      $("#modalEventos").modal("show");
+    }
+
+    function cargarEventos() {
+      for (const grupo in eventosGrupos) {
+        const fila = document.getElementById(`fila${grupo}`);
+        fila.innerHTML = "";
+        eventosGrupos[grupo].forEach(evento => fila.appendChild(crearTarjetaEvento(evento)));
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      cargarEventos();
+      const toggleBtn = document.getElementById('modo-toggle');
+      const body = document.body;
+      if (localStorage.getItem('modo') === 'oscuro') {
+        body.classList.add('oscuro');
+        toggleBtn.textContent = '☀️ Modo Claro';
+      }
+      toggleBtn.addEventListener('click', () => {
+        body.classList.toggle('oscuro');
+        const esOscuro = body.classList.contains('oscuro');
+        toggleBtn.textContent = esOscuro ? '☀️ Modo Claro' : '🌙 Modo Oscuro';
+        localStorage.setItem('modo', esOscuro ? 'oscuro' : 'claro');
+      });
+    });
+  </script>
+</body>
+</html>

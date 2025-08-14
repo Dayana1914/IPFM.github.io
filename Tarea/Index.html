@@ -1,0 +1,403 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Inicio - IPFM</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Bootstrap 4.4.1 -->
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- AOS Animations -->
+  <link href="css/Stilo1.css" rel="stylesheet" />
+  <!-- CSS personalizado -->
+
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top" role="navigation" aria-label="Menú principal">
+    <a class="navbar-brand" href="index.html" aria-label="Inicio IPFM">IPFM</a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-toggle="collapse"
+      data-target="#menu"
+      aria-controls="menu"
+      aria-expanded="false"
+      aria-label="Alternar navegación"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ml-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="Index.html">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="Historia.html">Quiénes somos</a></li>
+        <li class="nav-item"><a class="nav-link" href="ofertas.html">Ofertas Académicas</a></li>
+		  <li class="nav-item"><a class="nav-link" href="Competencias.html">Competencias</a></li>
+        <li class="nav-item"><a class="nav-link" href="Eventos.html">Eventos</a></li>
+        <li class="nav-item"><a class="nav-link" href="Contacto.html">Contacto</a></li>
+        <li class="nav-item"><a class="nav-link" href="Prematricula.html">Prematricula</a></li>
+
+        <!-- Botón modo oscuro/claro dentro del menú -->
+        <li class="nav-item ml-lg-3 mt-2 mt-lg-0">
+          <button id="modo-toggle" class="btn btn-warning" aria-pressed="false" aria-label="Activar modo oscuro">
+            🌙 Modo Oscuro
+          </button>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero con carrusel de imágenes -->
+  <section class="hero mt-5 pt-5 container" aria-label="Galería de imágenes destacadas">
+    <div id="heroCarousel" class="carousel slide rounded shadow-sm" data-ride="carousel" data-interval="4000" style="max-height: 400px; overflow: hidden;">
+      <ol class="carousel-indicators">
+        <li data-target="#heroCarousel" data-slide-to="0" class="active"></li>
+        <li data-target="#heroCarousel" data-slide-to="1"></li>
+        <li data-target="#heroCarousel" data-slide-to="2"></li>
+      </ol>
+      <div class="carousel-inner" role="list">
+        <div class="carousel-item active" role="listitem">
+          <img
+            src="images/Area.jpg"
+            class="d-block w-100"
+            alt="Campus IPFM"
+            style="object-fit: cover; height: 400px;"
+          />
+        </div>
+        <div class="carousel-item" role="listitem">
+          <img
+            src="images/Mural.jpg"
+            class="d-block w-100"
+            alt="Estudiantes en clase"
+            style="object-fit: cover; height: 400px;"
+          />
+        </div>
+        <div class="carousel-item" role="listitem">
+          <img
+            src= "images/Carusel.jpg"
+            class="d-block w-100"
+            alt="Laboratorio de tecnología"
+            style="object-fit: cover; height: 400px;"
+          />
+        </div>
+      </div>
+      <a
+        class="carousel-control-prev"
+        href="#heroCarousel"
+        role="button"
+        data-slide="prev"
+        aria-label="Imagen anterior"
+      >
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="sr-only">Anterior</span>
+      </a>
+      <a
+        class="carousel-control-next"
+        href="#heroCarousel"
+        role="button"
+        data-slide="next"
+        aria-label="Imagen siguiente"
+      >
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="sr-only">Siguiente</span>
+      </a>
+    </div>
+
+    <div class="text-center mt-3">
+      <h1 class="titulo-principal">INSTITUTO POLIVALENTE FRANCISCO MORAZÁN</h1>
+      <p class="lema-secundario">
+        ¡Elige tu camino hacia el éxito con nuestras carreras profesionales!
+      </p>
+    </div>
+  </section>
+
+  <!-- Bienvenida Formal -->
+  <section class="container mt-5 pt-4" data-aos="fade-up" aria-labelledby="bienvenida-title">
+    <h2 id="bienvenida-title" class="text-center mb-4" style="color:#003366; font-weight:700; text-transform: uppercase; letter-spacing: 3px;">Bienvenidos al Instituto Polivalente Francisco Morazán</h2>
+    <p class="text-justify" style="font-size:1.1rem; color:#444;">
+      En el IPFM, nos dedicamos a formar profesionales íntegros, con una sólida base académica y valores que contribuyen al desarrollo de nuestra sociedad. 
+      Nuestro compromiso es ofrecer una educación técnica de alta calidad, apoyada en innovación y experiencia docente, para que cada estudiante alcance su máximo potencial.
+    </p>
+  </section>
+
+  <hr style="border-top: 2px solid #003366; max-width: 80%; margin: 3rem auto;">
+
+  <!-- Carrusel Programas Académicos -->
+  <section class="container" data-aos="fade-right" aria-label="Programas académicos destacados">
+    <h3 class="mb-4" style="color:#003366; font-weight:600; border-left: 5px solid #f3d250; padding-left: 10px;">Programas Académicos Destacados</h3>
+    <div class="row">
+
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm h-100">
+          <div class="card-body">
+            <h5 class="card-title" style="color:#003366; font-weight:600;">Bachillerato en Informática</h5>
+            <p class="card-text text-muted">Formación técnica en sistemas, programación y redes para responder a las demandas del mundo digital.</p>
+            <a href="ofertas.html#informatica" class="btn btn-outline-primary btn-sm">Más información</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm h-100">
+          <div class="card-body">
+            <h5 class="card-title" style="color:#003366; font-weight:600;">Bachillerato en Control de Calidad</h5>
+            <p class="card-text text-muted">Capacitación en procesos de producción, inspección y aseguramiento de estándares industriales.</p>
+            <a href="ofertas.html#controlcalidad" class="btn btn-outline-primary btn-sm">Más información</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm h-100">
+          <div class="card-body">
+            <h5 class="card-title" style="color:#003366; font-weight:600;">Bachillerato en Administración de Empresas</h5>
+            <p class="card-text text-muted">Formamos líderes con habilidades en gestión, finanzas y emprendimiento empresarial.</p>
+            <a href="ofertas.html#administracion" class="btn btn-outline-primary btn-sm">Más información</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <hr style="border-top: 2px solid #003366; max-width: 80%; margin: 3rem auto;">
+
+  <!-- Noticias y Eventos -->
+  <section class="container" data-aos="fade-left" aria-label="Noticias y eventos">
+    <h3 class="mb-4" style="color:#003366; font-weight:600; border-left: 5px solid #f3d250; padding-left: 10px;">Noticias y Eventos</h3>
+    <div class="row">
+
+      <div class="col-md-6 mb-4">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title" style="color:#003366;">Semana de Innovación Tecnológica</h5>
+            <p class="card-text text-muted"><small>Del 5 al 10 de octubre de 2025</small></p>
+            <p class="card-text">Participa en talleres, conferencias y competencias de tecnología aplicada, organizadas por el IPFM.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 mb-4">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title" style="color:#003366;">Jornada de Orientación Vocacional</h5>
+            <p class="card-text text-muted"><small>15 de septiembre de 2025</small></p>
+            <p class="card-text">Acompañamos a futuros estudiantes a descubrir sus fortalezas y elegir la carrera adecuada.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Tarjetas giratorias con info destacada -->
+  <section class="container my-5" aria-label="Información destacada">
+    <h2 class="text-center mb-4" style="color:#003366;">Información Destacada</h2>
+    <div class="d-flex flex-wrap justify-content-center">
+      <div class="flip-card" tabindex="0" role="button" aria-pressed="false" aria-label="Requisitos">
+        <div class="flip-card-inner">
+          <div class="flip-card-front" aria-hidden="false">
+            Requisitos
+          </div>
+          <div class="flip-card-back" aria-hidden="true">
+            Presentar certificado de educación básica, partida de nacimiento y fotos tamaño carné.
+          </div>
+        </div>
+      </div>
+      <div class="flip-card" tabindex="0" role="button" aria-pressed="false" aria-label="Fechas Importantes">
+        <div class="flip-card-inner">
+          <div class="flip-card-front" aria-hidden="false">
+            Fechas Importantes
+          </div>
+          <div class="flip-card-back" aria-hidden="true">
+            Inscripciones abiertas del 15 de agosto al 30 de septiembre. Clases inician el 6 de febrero.
+          </div>
+        </div>
+      </div>
+      <div class="flip-card" tabindex="0" role="button" aria-pressed="false" aria-label="Contacto">
+        <div class="flip-card-inner">
+          <div class="flip-card-front" aria-hidden="false">
+            Contacto
+          </div>
+          <div class="flip-card-back" aria-hidden="true">
+            WhatsApp: 504 9468 1069<br />
+            Oficina administrativa IPFM, Morazán Yoro.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Preguntas Frecuentes -->
+  <section class="container my-5" style="max-width: 700px;" aria-label="Preguntas frecuentes">
+    <h2 class="text-center mb-3" style="color:#003366;">Preguntas Frecuentes</h2>
+
+    <div class="accordion" role="region" aria-labelledby="q1">
+      <div class="accordion-header" id="q1" tabindex="0" role="button" aria-expanded="false" aria-controls="a1">
+        ¿Cómo puedo inscribirme?
+        <span class="accordion-arrow" aria-hidden="true">▶</span>
+      </div>
+      <div class="accordion-content" id="a1" role="region" aria-hidden="true">
+        Debes llenar el formulario online y entregar los documentos solicitados en la oficina administrativa.
+      </div>
+    </div>
+    
+    <div class="accordion" role="region" aria-labelledby="q2">
+      <div class="accordion-header" id="q2" tabindex="0" role="button" aria-expanded="false" aria-controls="a2">
+        ¿Cuál es el horario de clases?
+        <span class="accordion-arrow" aria-hidden="true">▶</span>
+      </div>
+      <div class="accordion-content" id="a2" role="region" aria-hidden="true">
+        Las clases son de lunes a viernes de 7:00 a.m. a 2:00 p.m.
+      </div>
+    </div>
+
+    <div class="accordion" role="region" aria-labelledby="q3">
+      <div class="accordion-header" id="q3" tabindex="0" role="button" aria-expanded="false" aria-controls="a3">
+        ¿Qué bachilleratos se ofrecen?
+        <span class="accordion-arrow" aria-hidden="true">▶</span>
+      </div>
+      <div class="accordion-content" id="a3" role="region" aria-hidden="true">
+        Ofrecemos Informática, Contaduría, Ciencias y Humanidades, Administración y Control de Calidad.
+      </div>
+    </div>
+  </section>
+
+  <hr style="border-top: 2px solid #003366; max-width: 80%; margin: 3rem auto;">
+
+  <!-- Testimonios -->
+<section class="container mb-5" data-aos="fade-up" aria-label="Testimonios de estudiantes">
+  <h3 class="mb-4 text-center" style="color:#003366; font-weight:600;">Testimonios de Nuestros Estudiantes</h3>
+  <div class="row justify-content-center">
+
+    <div class="col-md-5 mb-4">
+      <div class="card shadow-sm p-4 testimonial-card h-100">
+        <div class="d-flex align-items-center mb-3">
+          <img src="images/Isaac.jpg" alt="Foto Isaac Inestroza" class="testimonial-avatar" />
+          <div class="ml-3">
+            <h5 class="testimonial-name mb-0">Isaac Inestrosa</h5>
+            <small class="testimonial-role">Egresado 2024</small>
+          </div>
+        </div>
+        <blockquote class="blockquote mb-0">
+          <p class="testimonial-text" style="font-style: italic; color:#444; font-size:1.1rem; line-height:1.5;">
+            “El IPFM me brindó las herramientas necesarias para crecer profesional y personalmente. La formación es rigurosa y el ambiente motivador.”
+          </p>
+        </blockquote>
+      </div>
+    </div>
+
+    <div class="col-md-5 mb-4">
+      <div class="card shadow-sm p-4 testimonial-card h-100">
+        <div class="d-flex align-items-center mb-3">
+          <img src="images/Lenyn.jpg" alt="Foto Lenyn Peña" class="testimonial-avatar" />
+          <div class="ml-3">
+            <h5 class="testimonial-name mb-0">Lenyn Peña</h5>
+            <small class="testimonial-role">Estudiante actual</small>
+          </div>
+        </div>
+        <blockquote class="blockquote mb-0">
+          <p class="testimonial-text" style="font-style: italic; color:#444; font-size:1.1rem; line-height:1.5;">
+            “Las actividades y el apoyo del personal me ayudaron a descubrir mi vocación y alcanzar mis metas académicas.”
+          </p>
+        </blockquote>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+  <!-- Footer -->
+  <footer class="footer1 bg-dark text-white pt-4" role="contentinfo">
+    <div class="container text-center">
+      <img src="images/MONOGRAMA.gif" alt="Logo IPFM" class="footer-logo mb-3" />
+      <p class="mb-1">Morazán, Yoro, Honduras C.A.</p>
+      <p class="frase-transformar">“Educamos para transformar”</p>
+      <p class="small">© Dayana Rosa</p>
+    </div>
+    <section class="pie3 d-flex flex-column flex-md-row justify-content-around align-items-center px-4 pb-4">
+      <div class="footer-mapa mb-3">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3874.6917487031265!2d-87.58275362583912!3d15.315089257896138!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f66c123e9f416e7%3A0xf91adf4b0e29b535!2sInstituto%20Polivalente%20Francisco%20Moraz%C3%A1n!5e0!3m2!1ses!2shn!4v1719180000000!5m2!1ses!2shn"
+          width="200"
+          height="120"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy"
+          aria-label="Mapa ubicación IPFM"
+        ></iframe>
+      </div>
+      <div class="footer-redes mb-3">
+        <a href="https://wa.me/50494681069" target="_blank" aria-label="WhatsApp IPFM">
+          <img src="images/5cf95ae8c3143.png" alt="WhatsApp" class="whatsapp-icon" />
+        </a>
+      </div>
+      <div class="contador mb-3" aria-label="Contador de visitas">
+        <div id="sfclhry9hq5jrxj6txmfxlzg1xg88chragm"></div>
+        <script
+          type="text/javascript"
+          src="https://counter1.optistats.ovh/private/counter.js?c=lhry9hq5jrxj6txmfxlzg1xg88chragm&down=async"
+          async
+        ></script>
+        <noscript>
+          <a href="https://www.contadorvisitasgratis.com" title="contador de visitas para blogger gratis">
+            <img
+              src="https://counter1.optistats.ovh/private/contadorvisitasgratis.php?c=lhry9hq5jrxj6txmfxlzg1xg88chragm"
+              border="0"
+              alt="contador de visitas para blogger gratis"
+            />
+          </a>
+        </noscript>
+      </div>
+    </section>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <script>
+    // Inicializar AOS
+    AOS.init();
+
+    // Accordion preguntas frecuentes
+    document.querySelectorAll('.accordion-header').forEach(header => {
+      header.addEventListener('click', () => {
+        const content = header.nextElementSibling;
+        const expanded = header.getAttribute('aria-expanded') === 'true';
+        header.setAttribute('aria-expanded', !expanded);
+        content.setAttribute('aria-hidden', expanded);
+        if (!expanded) {
+          content.style.maxHeight = content.scrollHeight + 'px';
+          header.querySelector('.accordion-arrow').textContent = '▼';
+        } else {
+          content.style.maxHeight = null;
+          header.querySelector('.accordion-arrow').textContent = '▶';
+        }
+      });
+      // También permitir toggle con Enter y espacio para accesibilidad teclado
+      header.addEventListener('keydown', (e) => {
+        if(e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          header.click();
+        }
+      });
+    });
+
+    // Modo oscuro toggle
+    const modoBtn = document.getElementById('modo-toggle');
+    modoBtn.addEventListener('click', () => {
+      document.body.classList.toggle('modo-oscuro');
+      const esOscuro = document.body.classList.contains('modo-oscuro');
+      modoBtn.textContent = esOscuro ? '☀️ Modo Claro' : '🌙 Modo Oscuro';
+      modoBtn.setAttribute('aria-pressed', esOscuro);
+    });
+  </script>
+
+</body>
+</html>

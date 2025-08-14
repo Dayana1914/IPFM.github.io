@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>BTP en Informática - IPFM</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" />
+  
+  <!-- FontAwesome para íconos -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  
+  <!-- Tu CSS personalizado -->
+  <link rel="stylesheet" href="css/Stilo 4.css" />
+  
+  <!-- Estilos adicionales para mejoras -->
+  
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+  <div class="container d-flex justify-content-between align-items-center">
+    <a class="navbar-brand" href="#">IPFM</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+     <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ml-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="Index.html">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="Historia.html">Quiénes somos</a></li>
+        <li class="nav-item"><a class="nav-link" href="ofertas.html">Ofertas Académicas</a></li>
+		  <li class="nav-item"><a class="nav-link" href="Competencias.html">Competencias</a></li>
+        <li class="nav-item"><a class="nav-link" href="Eventos.html">Eventos</a></li>
+        <li class="nav-item"><a class="nav-link" href="Contacto.html">Contacto</a></li>
+        <li class="nav-item"><a class="nav-link" href="Prematricula.html">Prematricula</a></li>
+
+        <!-- Botón modo oscuro/claro dentro del menú -->
+        <li class="nav-item ml-lg-3 mt-2 mt-lg-0">
+          <button id="modo-toggle" class="btn btn-warning" aria-pressed="false" aria-label="Activar modo oscuro">
+            🌙 Modo Oscuro
+          </button>
+        </li>
+      </ul>
+    </div>
+    </div>
+</nav>
+
+  <!-- Hero con logo y lema -->
+  <section class="hero text-center">
+    <div>
+      <img src="images/MONOGRAMA.gif" alt="Logo IPFM" class="hero-logo mb-3" />
+      <h1 class="titulo-principal">BTP en Informática</h1>
+      <p class="lema-secundario">¡Elige tu camino hacia el éxito con nuestras carreras profesionales!</p>
+    </div>
+  </section>
+
+  <!-- Frase inspiradora flotante -->
+  <div class="frase-inspiradora">
+    <p>"La informática no es solo sobre computadoras, es sobre la vida." <br /><span>– Albert Einstein</span></p>
+    <img src="images/einstein-icon.png" alt="Albert Einstein" />
+  </div>
+
+  <!-- Sección habilidades con animación -->
+  <section class="habilidades py-5 fade-in">
+  <div class="container">
+    <h2 class="titulo-seccion">¿Qué aprenderás en Informática?</h2>
+    <div class="row text-center mt-4">
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow p-3">
+          <h5>💻 Programación</h5>
+          <p>Aprenderás lenguajes como MySQL, C++, JavaScript y más.</p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow p-3">
+          <h5>🌐 Redes</h5>
+          <p>Diseña y administra redes seguras y eficientes.</p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow p-3">
+          <h5>⚙️ Mantenimiento</h5>
+          <p>Conoce reparación, ensamblaje y diagnóstico de hardware.</p>
+        </div>
+      </div>
+
+      <!-- Nueva fila -->
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow p-3">
+          <h5>🎨 Producciones Digitales</h5>
+          <p>Crea contenidos visuales, posters, videos y presentaciones atractivas.</p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow p-3">
+          <h5>📈 Gestión Empresarial</h5>
+          <p>Desarrolla habilidades para organizar, planificar y emprender.</p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow p-3">
+          <h5>🌍 Desarrollo Web</h5>
+          <p>Diseña sitios web modernos usando HTML, CSS, JavaScript y Bootstrap.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <!-- Tarjeta 3D informativa -->
+  <section class="tarjeta-3d-container fade-in">
+    <div class="tarjeta-3d" tabindex="0" aria-label="Tarjeta informativa sobre la carrera de Informática">
+      <div class="tarjeta-inner">
+        <div class="tarjeta-front">
+          <i class="fas fa-laptop-code"></i>
+          <h3>Bachillerato en Informática</h3>
+          <p>Innovación, tecnología y futuro en tus manos.</p>
+        </div>
+        <div class="tarjeta-back">
+          <p>
+            Aprende a programar, diseñar sistemas, administrar redes y dar soporte tecnológico para resolver los retos del mundo digital.
+            Prepárate para ser un profesional en demanda, con habilidades para transformar la sociedad.
+          </p>
+          <button onclick="window.location.href='Admisiones.html'">¡Inscríbete ya!</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Sección de video -->
+  <section class="video-info py-5 bg-light fade-in">
+    <div class="container text-center">
+      <h2 class="titulo-seccion mb-4">Descubre más sobre la carrera</h2>
+      <div class="embed-responsive embed-responsive-16by9 mx-auto" style="max-width: 800px;">
+        <iframe
+          class="embed-responsive-item"
+          src="images/Video de WhatsApp 2025-07-27 a las 22.21.13_00e595b2.mp4"
+          allowfullscreen
+          title="Video Informativo Informática"
+        ></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contenido principal -->
+  <main class="container my-5 fade-in">
+    <div class="row">
+      <!-- Contenido principal de Informática -->
+      <section class="col-lg-8 mb-4">
+        <h2 class="mb-4 text-primary">¿Por qué estudiar Informática en IPFM?</h2>
+        <p>
+          Nuestro programa de BTP en Informática te prepara con conocimientos sólidos en programación, redes, sistemas digitales y seguridad informática.
+          Aquí desarrollarás habilidades prácticas y teóricas para destacar en el mundo tecnológico.
+        </p>
+        <p>
+          Además, contarás con laboratorios modernos, profesores expertos y proyectos que te permitirán aplicar lo aprendido.
+          La tecnología es el futuro, ¡y tú puedes ser parte de él!
+        </p>
+
+        <!-- Caja interactiva con efecto JavaScript -->
+        <div id="interactivo" class="p-4 mt-5 border rounded shadow-sm bg-light">
+          <h3 class="mb-3">¿Quieres saber más sobre programación?</h3>
+          <button id="btn-mostrar" class="btn btn-info">Mostrar Tipos de Lenguajes</button>
+          <div id="info-lenguajes" class="mt-3" style="display: none;">
+            <ul>
+              <li><strong>SQL:</strong> Es un lenguaje para gestionar bases de datos relacionales.</li>
+              <li><strong>C++:</strong> Poderoso para software de alto rendimiento y juegos.</li>
+              <li><strong>JavaScript:</strong> Fundamental para desarrollo web.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel lateral para navegar a otras carreras -->
+      <aside class="col-lg-4 mb-4">
+        <div class="list-group shadow-sm">
+          <a href="ofertas.html" class="list-group-item list-group-item-action active">
+            ← Volver a Ofertas Académicas
+          </a>
+          <a href="Contaduria.html" class="list-group-item list-group-item-action">📊 Contaduría y Finanzas</a>
+          <a href="Humanidades.html" class="list-group-item list-group-item-action">📚 Ciencias y Humanidades</a>
+          <a href="Control.html" class="list-group-item list-group-item-action">🏭 Control y Calidad</a>
+          <a href="Administracion.html" class="list-group-item list-group-item-action">📈 Administración de Empresas</a>
+          <a href="Educacion.html" class="list-group-item list-group-item-action">📘 Educación Básica Técnica</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Botón subir al top -->
+  <button id="btn-top" aria-label="Subir al inicio">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- Footer -->
+  <footer class="footer1 bg-dark text-white pt-4">
+    <div class="container text-center">
+      <img src="images/MONOGRAMA.gif" alt="Logo IPFM" class="footer-logo mb-3" />
+      <p class="mb-1">Morazán, Yoro, Honduras C.A.</p>
+      <p class="frase-transformar">“Educamos para transformar”</p>
+      <p class="small">© Dayana Rosa</p>
+    </div>
+    <section class="pie3 d-flex flex-column flex-md-row justify-content-around align-items-center px-4 pb-4">
+      <div class="footer-mapa mb-3">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=..."
+          width="200"
+          height="120"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy"
+        ></iframe>
+      </div>
+      <div class="footer-redes mb-3">
+        <a href="https://wa.me/50494681069" target="_blank">
+          <img src="images/5cf95ae8c3143.png" alt="WhatsApp" class="whatsapp-icon" />
+        </a>
+      </div>
+    </section>
+  </footer>
+
+  <!-- Script modo oscuro -->
+  <script>
+    const toggleBtn = document.getElementById('modo-toggle');
+    const body = document.body;
+
+    if (localStorage.getItem('modo') === 'oscuro') {
+      body.classList.add('oscuro');
+      toggleBtn.textContent = '☀️ Modo Claro';
+    }
+
+    toggleBtn.addEventListener('click', () => {
+      body.classList.toggle('oscuro');
+      const esOscuro = body.classList.contains('oscuro');
+      toggleBtn.textContent = esOscuro ? '☀️ Modo Claro' : '🌙 Modo Oscuro';
+      localStorage.setItem('modo', esOscuro ? 'oscuro' : 'claro');
+    });
+  </script>
+
+  <!-- Script para el botón mostrar info -->
+  <script>
+    document.getElementById('btn-mostrar').addEventListener('click', () => {
+      const info = document.getElementById('info-lenguajes');
+      if (info.style.display === 'none' || info.style.display === '') {
+        info.style.display = 'block';
+      } else {
+        info.style.display = 'none';
+      }
+    });
+  </script>
+
+  <!-- Script para animar aparición al hacer scroll -->
+  <script>
+    function mostrarElementos() {
+      const elementos = document.querySelectorAll('.fade-in');
+      const triggerBottom = window.innerHeight * 0.85;
+
+      elementos.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        if (top < triggerBottom) {
+          el.classList.add('visible');
+        }
+      });
+    }
+    window.addEventListener('scroll', mostrarElementos);
+    window.addEventListener('load', mostrarElementos);
+  </script>
+
+  <!-- Script para botón subir al top -->
+  <script>
+    const btnTop = document.getElementById('btn-top');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) {
+        btnTop.style.display = 'block';
+      } else {
+        btnTop.style.display = 'none';
+      }
+    });
+
+    btnTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+
+  <!-- Scripts Bootstrap -->
+  <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" crossorigin="anonymous"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" crossorigin="anonymous"></script>
+</body>
+</html>

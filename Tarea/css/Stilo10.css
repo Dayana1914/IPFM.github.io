@@ -1,0 +1,308 @@
+@charset "utf-8";
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* NAVBAR */
+.navbar-nav .nav-link:hover {
+  color: #ffc107 !important;
+}
+
+/* HERO */
+
+/* Hero texto estilo "carta" con fuente manuscrita y color amarillo */
+.hero {
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), url('images/banner.jpg') no-repeat center center/cover;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: white;
+      text-shadow: 2px 2px 6px #000;
+    }
+
+    .hero-logo {
+      max-width: 120px;
+      animation: flotar 3s ease-in-out infinite;
+    }
+
+    @keyframes flotar {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .titulo-principal {
+      font-family: 'Georgia', serif;
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: #ffc107;
+      animation: fadeIn 1s ease-out;
+      margin-top: 1rem;
+    }
+
+    .lema-secundario {
+      font-family: 'Brush Script MT', cursive;
+      font-size: 1.4rem;
+      color: #f0f0f0;
+      animation: fadeIn 2s ease-out;
+      margin-top: 0.5rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+
+
+
+/* CONTENEDOR DEL CUBO */
+.cubo3d {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  margin: auto;
+  transform-style: preserve-3d;
+  transition: transform 1s cubic-bezier(0.23, 1, 0.32, 1);
+  cursor: grab;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  border-radius: 20px;
+  user-select: none;
+  background: linear-gradient(135deg, #003366, #0059b3);
+}
+
+.cara {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  background: linear-gradient(135deg, #007bff 0%, #80b3ff 100%);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.1rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 15px 10px;
+  border-radius: 15px;
+  box-shadow: 0 0 15px rgba(0, 123, 255, 0.6);
+  user-select: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  cursor: pointer;
+}
+
+.cara:hover {
+  box-shadow: 0 0 30px rgba(0, 123, 255, 1);
+  transform: scale(1.1);
+  background: linear-gradient(135deg, #3399ff, #cce5ff);
+  color: #003366;
+}
+
+/* Posición de cada cara igual que antes */
+
+.cara:nth-child(1) { /* Frente */
+  transform: rotateY(0deg) translateZ(90px);
+}
+
+.cara:nth-child(2) { /* Atrás */
+  transform: rotateY(180deg) translateZ(90px);
+}
+
+.cara:nth-child(3) { /* Derecha */
+  transform: rotateY(90deg) translateZ(90px);
+}
+
+.cara:nth-child(4) { /* Izquierda */
+  transform: rotateY(-90deg) translateZ(90px);
+}
+
+.cara:nth-child(5) { /* Arriba */
+  transform: rotateX(90deg) translateZ(90px);
+}
+
+.cara:nth-child(6) { /* Abajo */
+  transform: rotateX(-90deg) translateZ(90px);
+}
+.cubo3d-container {
+  perspective: 1000px;
+  margin: 50px auto;
+}
+
+.cubo3d {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  transform-style: preserve-3d;
+}
+
+.cara {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  background: rgba(255, 215, 0, 0.85);
+  border: 2px solid #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  text-align: center;
+  cursor: pointer;
+}
+
+/* Posiciones de las caras */
+.cara:nth-child(1) { transform: rotateY(0deg) translateZ(100px); }
+.cara:nth-child(2) { transform: rotateY(180deg) translateZ(100px); }
+.cara:nth-child(3) { transform: rotateY(90deg) translateZ(100px); }
+.cara:nth-child(4) { transform: rotateY(-90deg) translateZ(100px); }
+.cara:nth-child(5) { transform: rotateX(90deg) translateZ(100px); }
+.cara:nth-child(6) { transform: rotateX(-90deg) translateZ(100px); }
+
+.tarjeta-info {
+  background: #fff;
+  color: #000;
+  padding: 20px;
+  max-width: 400px;
+  border-radius: 10px;
+  box-shadow: 0px 5px 15px rgba(0,0,0,0.3);
+}
+
+/* TARJETA DE INFORMACIÓN */
+.tarjeta-info {
+  max-width: 480px;
+  background: #fff; /* Blanco */
+  border-left: 8px solid #ffc107; /* Dorado */
+  border-right: 8px solid #ffc107;
+  border-radius: 12px;
+  box-shadow: 0 0 25px rgba(255, 193, 7, 0.5);
+  color: #7a5900; /* Texto dorado oscuro */
+  user-select: none;
+  text-align: center;
+  padding: 25px 30px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin-top: 20px;
+  transition: opacity 0.3s ease;
+}
+
+/* LÍNEA DE TIEMPO */
+.admisiones-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.admision-card {
+  flex: 1 1 250px;
+  max-width: 300px;
+  border: 2px solid #007bff;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgb(0 123 255 / 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  outline: none;
+  background: #f0f8ff; /* azul claro suave */
+}
+
+.admision-card:hover,
+.admision-card:focus {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 24px rgb(0 123 255 / 0.4);
+  background: #e1f0ff;
+}
+
+.admision-card .card-header {
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+.admision-card .card-body {
+  padding: 1rem;
+  font-size: 0.95rem;
+  color: #003366;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .admisiones-cards {
+    flex-direction: column;
+    align-items: center;
+  }
+  .admision-card {
+    max-width: 90%;
+  }
+}
+
+/* FOOTER */
+.footer1 {
+  background-color: #212529;
+  color: white;
+  text-align: center;
+  padding-top: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.footer1 .footer-logo {
+  max-width: 120px;
+  height: auto;
+}
+
+.footer1 .frase-transformar {
+  font-family: 'Brush Script MT', cursive;
+  font-size: 1.5rem;
+  color: #ffc107;
+  margin-bottom: 0.5rem;
+}
+
+.footer1 .whatsapp-icon {
+  width: 50px;
+  height: auto;
+  transition: transform 0.3s ease;
+}
+
+.footer1 .whatsapp-icon:hover {
+  transform: scale(1.15);
+}
+
+.footer1 .footer-mapa iframe {
+  border-radius: 10px;
+  max-width: 100%;
+}
+
+/* MODO OSCURO */
+body.oscuro {
+  background-color: #121212;
+  color: #f1f1f1;
+}
+
+body.oscuro .card,
+body.oscuro .navbar,
+body.oscuro .footer1,
+body.oscuro .hero {
+  background-color: #1e1e1e !important;
+  color: #f8f9fa;
+}
+
+body.oscuro .nav-link {
+  color: #f8f9fa !important;
+}
+
+body.oscuro .nav-link:hover {
+  color: #ffc107 !important;
+}
+
+body.oscuro .btn-warning {
+  background-color: #333;
+  color: #ffc107;
+  border: none;
+}
+
+body.oscuro .btn-warning:hover {
+  background-color: #555;
+}
